@@ -1,0 +1,499 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+    --font-sans-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-arabic-script: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+
+    /* Light Mode Palette: Warm Ivory Parchment & Rich Emerald */
+    --desk-bg: #e7dfd0;
+    --page-bg: #fbf8f1;
+    --page-bg-secondary: #f3ece0;
+    --page-ink: #171a18;
+    --page-muted: #464c48;
+    --accent-emerald: #0d3b2e;
+    --accent-gold: #8e6a1d;
+    --accent-champagne: #b08837;
+    --hairline: rgba(23, 26, 24, 0.13);
+    --gold-hairline: rgba(142, 106, 29, 0.3);
+  }
+
+  .dark {
+    /* Dark Mode Palette: Midnight Emerald & Antique Gold */
+    --desk-bg: #040b09;
+    --page-bg: #081813;
+    --page-bg-secondary: #0d241d;
+    --page-ink: #f3ede2;
+    --page-muted: #b6c2bb;
+    --accent-emerald: #103227;
+    --accent-gold: #d0aa5a;
+    --accent-champagne: #e4cf9f;
+    --hairline: rgba(243, 237, 226, 0.12);
+    --gold-hairline: rgba(208, 170, 90, 0.32);
+  }
+
+  :root {
+    --ease-fluent: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-press: cubic-bezier(0.2, 0, 0, 1);
+    --shadow-elev-1: 0 2px 8px -2px rgba(15, 23, 20, 0.08), 0 1px 2px rgba(15, 23, 20, 0.05);
+    --shadow-elev-2: 0 12px 32px -8px rgba(15, 23, 20, 0.14), 0 2px 6px rgba(15, 23, 20, 0.06);
+  }
+
+  .dark {
+    --shadow-elev-1: 0 2px 10px -2px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-elev-2: 0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  body {
+    font-family: var(--font-sans-body);
+    background-color: var(--desk-bg);
+    color: var(--page-ink);
+    transition: background-color 240ms var(--ease-fluent), color 240ms var(--ease-fluent);
+    overflow-x: clip;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-body {
+  font-family: var(--font-sans-body);
+  font-feature-settings: "kern" 1, "cv02" 1;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic-script);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-ligatures: contextual common-ligatures;
+  text-rendering: optimizeLegibility;
+  unicode-bidi: isolate;
+  letter-spacing: 0 !important;
+  word-spacing: 0.06em;
+}
+
+/* Custom subtle book scrollbar for dense research folios */
+.folio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.folio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.folio-scroll::-webkit-scrollbar-thumb {
+  background: var(--gold-hairline);
+  border-radius: 3px;
+}
+
+.folio-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* 3D Perspective Book Physics */
+.book-stage {
+  perspective: 2800px;
+  perspective-origin: 50% 48%;
+}
+
+.book-spread-frame {
+  width: min(100%, calc(max(240px, calc(100dvh - 144px)) * 1.44));
+  height: clamp(240px, calc(100dvh - 144px), 660px);
+}
+
+@media (max-width: 1023px) and (orientation: landscape) {
+  .book-spread-frame {
+    width: min(100%, 740px);
+    height: clamp(238px, calc(100dvh - 144px), 560px);
+  }
+}
+
+.book-single-frame {
+  width: min(100%, 480px);
+  height: clamp(430px, calc(100dvh - 214px), 700px);
+}
+
+@media (min-width: 1024px) {
+  .book-spread-frame {
+    width: min(100%, calc(74dvh * 1.44));
+    height: auto;
+    aspect-ratio: 1.44 / 1;
+  }
+}
+
+.book-3d-preserve {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Leather micro-texture subtle embossed grain */
+.leather-grain {
+  background-image:
+    radial-gradient(rgba(255, 240, 200, 0.03) 0.75px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.22) 0.75px, transparent 0);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+
+/* High-definition archival laid paper surface (seamless lighting & fine laid-paper lines, zero dot grid or filter lag) */
+.paper-surface {
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.45) 0%, transparent 14%, transparent 86%, rgba(155, 130, 88, 0.05) 100%),
+    repeating-linear-gradient(0deg, rgba(142, 106, 29, 0.016) 0px, rgba(142, 106, 29, 0.016) 1px, transparent 1px, transparent 5px);
+}
+
+.dark .paper-surface {
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(180deg, rgba(208, 170, 90, 0.038) 0%, transparent 16%, transparent 84%, rgba(0, 0, 0, 0.24) 100%),
+    repeating-linear-gradient(0deg, rgba(228, 207, 159, 0.015) 0px, rgba(228, 207, 159, 0.015) 1px, transparent 1px, transparent 5px);
+}
+
+/* Keep legacy class mapped seamlessly for non-book archival elements */
+.paper-grain {
+  background-color: var(--page-bg);
+}
+
+
+/* Hardware-accelerated 3D icon bezel & external emblem animations (never applied inside folios) */
+@keyframes spatial3DIdle {
+  0%, 100% {
+    transform: rotateX(2deg) rotateY(-4deg);
+  }
+  50% {
+    transform: rotateX(-3deg) rotateY(4deg);
+  }
+}
+
+.spatial-3d-idle {
+  animation: spatial3DIdle 6.5s ease-in-out infinite;
+}
+
+.spatial-3d-icon-host {
+  perspective: 520px;
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-fluent), box-shadow 220ms var(--ease-fluent), border-color 220ms var(--ease-fluent);
+}
+
+.spatial-3d-icon-face {
+  transform: translate3d(0, 0, 2px);
+  transition: transform 240ms var(--ease-fluent);
+}
+
+.group:hover .spatial-3d-icon-host,
+button:hover > .spatial-3d-icon-host,
+button:hover > span > .spatial-3d-icon-host {
+  transform: translate3d(0, -1px, 0) rotateX(8deg) rotateY(-8deg);
+}
+
+.group:hover .spatial-3d-icon-face,
+button:hover > .spatial-3d-icon-face,
+button:hover > .spatial-3d-icon-host .spatial-3d-icon-face,
+button:hover > span > .spatial-3d-icon-host .spatial-3d-icon-face {
+  transform: translate3d(0, 0, 7px) scale(1.06);
+}
+
+.group:active .spatial-3d-icon-face,
+button:active > .spatial-3d-icon-host .spatial-3d-icon-face {
+  transform: translate3d(0, 0, 1px) scale(0.95);
+}
+
+/* Smooth accordion expand/collapse without height snapping */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms var(--ease-fluent), opacity 200ms ease-out;
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-grid-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Fluent GPU-only enter & exit UI transitions across all view scenarios */
+@keyframes fluentDrawerIn {
+  from {
+    opacity: 0.35;
+    transform: translate3d(34px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fluentDrawerOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+}
+
+@keyframes fluentBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fluentBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fluentModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.972);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fluentModalOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.976);
+  }
+}
+
+@keyframes fluentViewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fluentViewExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+}
+
+@keyframes fluentBookReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spreadGlideNextA {
+  from {
+    opacity: 0.25;
+    transform: translate3d(22px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spreadGlideNextB {
+  from {
+    opacity: 0.25;
+    transform: translate3d(22px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spreadGlidePrevA {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-22px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spreadGlidePrevB {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-22px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fluent-drawer {
+  animation: fluentDrawerIn 260ms var(--ease-fluent) both;
+}
+
+.animate-fluent-drawer-out {
+  animation: fluentDrawerOut 220ms var(--ease-fluent) both;
+}
+
+.animate-fluent-backdrop {
+  animation: fluentBackdropIn 200ms ease-out both;
+}
+
+.animate-fluent-backdrop-out {
+  animation: fluentBackdropOut 200ms ease-out both;
+}
+
+.animate-fluent-modal {
+  animation: fluentModalIn 240ms var(--ease-fluent) both;
+}
+
+.animate-fluent-modal-out {
+  animation: fluentModalOut 180ms var(--ease-fluent) both;
+}
+
+.animate-fluent-view {
+  animation: fluentViewEnter 300ms var(--ease-fluent) both;
+}
+
+.animate-fluent-view-out {
+  animation: fluentViewExit 200ms var(--ease-fluent) both;
+}
+
+.animate-book-reveal {
+  animation: fluentBookReveal 460ms var(--ease-fluent) both;
+}
+
+.animate-spread-next-0 {
+  animation: spreadGlideNextA 340ms var(--ease-fluent) both;
+}
+
+.animate-spread-next-1 {
+  animation: spreadGlideNextB 340ms var(--ease-fluent) both;
+}
+
+.animate-spread-prev-0 {
+  animation: spreadGlidePrevA 340ms var(--ease-fluent) both;
+}
+
+.animate-spread-prev-1 {
+  animation: spreadGlidePrevB 340ms var(--ease-fluent) both;
+}
+
+/* Scroll-driven reveal animations (compositor-only transform & opacity) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 720ms var(--ease-fluent), transform 780ms var(--ease-fluent);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-reveal-dir="left"] {
+  transform: translate3d(-28px, 14px, 0);
+}
+
+.scroll-reveal[data-reveal-dir="right"] {
+  transform: translate3d(28px, 14px, 0);
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.scroll-cue-float {
+  animation: scrollCueFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.scroll-progress-hairline {
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-cue-float,
+  .spatial-3d-idle,
+  .animate-fluent-drawer,
+  .animate-fluent-drawer-out,
+  .animate-fluent-backdrop,
+  .animate-fluent-backdrop-out,
+  .animate-fluent-modal,
+  .animate-fluent-modal-out,
+  .animate-fluent-view,
+  .animate-fluent-view-out,
+  .animate-book-reveal,
+  .animate-spread-next-0,
+  .animate-spread-next-1,
+  .animate-spread-prev-0,
+  .animate-spread-prev-1 {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
